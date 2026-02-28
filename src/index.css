@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #C0392B;
+  --color-primary-hover: #962a1f;
+  --color-secondary: #1A1A1A;
+  --color-accent: #F39C12;
+  --color-bg: #FAF7F2;
+  --color-text-dark: #333333;
+  --color-text-light: #F4F4F4;
+  --font-head: 'Playfair Display', serif;
+  --font-body: 'Lato', sans-serif;
+}
+
+@keyframes pulseEmber { 
+  0% { opacity: 0.1; transform: translate(-50%, -50%) scale(0.9); } 
+  100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1.1); } 
+}
+
+@keyframes riseSmoke { 
+  0% { transform: translateY(0) scale(1); opacity: 0.8; } 
+  100% { transform: translateY(-60px) scale(2.5); opacity: 0; } 
+}
+
+@keyframes loadFade {
+  to { opacity: 1; }
+}
+
+.css-smokehouse-container {
+  width: 100%; aspect-ratio: 1; background: #e9e3d9; border-radius: 8px;
+  display: flex; justify-content: center; align-items: flex-end; position: relative; overflow: hidden;
+}
+.css-house {
+  width: 160px; height: 140px; background: var(--color-secondary); position: relative; margin-bottom: 40px;
+}
+.css-house::before {
+  content: ''; position: absolute; top: -60px; left: -20px; border-left: 100px solid transparent; border-right: 100px solid transparent; border-bottom: 60px solid var(--color-primary);
+}
+.css-house::after {
+  content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 40px; height: 60px; background: var(--color-accent); border-radius: 20px 20px 0 0;
+}
+.css-chimney {
+  position: absolute; top: -80px; right: 20px; width: 30px; height: 50px; background: var(--color-secondary); z-index: 1;
+}
+.css-smoke {
+  position: absolute; width: 20px; height: 20px; background: #999; border-radius: 50%; top: -100px; right: 15px;
+  animation: riseSmoke 2s infinite linear; opacity: 0;
+}
+.css-smoke:nth-child(2) { animation-delay: 0.7s; right: 25px; }
+.css-smoke:nth-child(3) { animation-delay: 1.4s; right: 10px; }
+
+.css-map { width: 100%; height: 350px; background: #2c3e50; border-radius: 8px; position: relative; overflow: hidden; }
+.css-map::before { content: ''; position: absolute; width: 200%; height: 200%; border: 2px dashed #34495e; border-radius: 50%; top: -50%; left: -50%; }
+.pin { position: absolute; width: 15px; height: 15px; background: var(--color-primary); border-radius: 50%; box-shadow: 0 0 10px var(--color-primary); }
+.pin::after { content: attr(data-city); position: absolute; top: 20px; left: 50%; transform: translateX(-50%); color: white; font-size: 0.8rem; font-weight: bold; text-shadow: 1px 1px 2px black; }
+.pin-k { top: 50%; left: 40%; } .pin-w { top: 40%; left: 45%; } .pin-c { top: 65%; left: 55%; } .pin-g { top: 20%; left: 65%; }
+
+.carousel-container { scrollbar-width: none; }
+.carousel-container::-webkit-scrollbar { display: none; }
+
+.masonry-grid { column-count: 3; column-gap: 15px; }
+@media (max-width: 768px) { .masonry-grid { column-count: 2; } }
+@media (max-width: 480px) { .masonry-grid { column-count: 1; } }
+.masonry-item { break-inside: avoid; margin-bottom: 15px; position: relative; cursor: pointer; border-radius: 8px; overflow: hidden; }
+
+.ember-glow::after {
+  content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 100%; height: 100%; background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
+  opacity: 0.15; z-index: -1; filter: blur(30px);
+  animation: pulseEmber 3s infinite alternate;
+}
+
+html { scroll-behavior: smooth; }
